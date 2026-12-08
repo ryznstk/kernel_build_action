@@ -20,7 +20,7 @@ jobs:
           kernel-branch: test
           config: gki_defconfig, pinapple_GKI.config, peridot_GKI.config
           arch: arm64
-          aosp-gcc: false
+          aosp-gcc: true
           aosp-clang: true
           ksu: false
           ksu-url: https://github.com/Baka-SU/BakaSU.git
