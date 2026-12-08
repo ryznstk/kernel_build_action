@@ -20,10 +20,11 @@ jobs:
           kernel-branch: test
           config: gki_defconfig, pinapple_GKI.config, peridot_GKI.config
           arch: arm64
-          aosp-gcc: true
+          aosp-gcc: false
           aosp-clang: true
-          ksu: true
-          ksu-version: main
+          ksu: false
+          ksu-url: https://github.com/Baka-SU/BakaSU.git
+          ksu-version: dev
           android-version: 17
           aosp-clang-version: r596125
           disable-lto: true
