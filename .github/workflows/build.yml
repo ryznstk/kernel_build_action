@@ -15,16 +15,16 @@ jobs:
       - name: Build Kernel
         uses: dabao1955/kernel_build_action@main
         with:
-          kernel-url: https://github.com/AcmeUI-Devices/android_kernel_xiaomi_cas
-          kernel-dir: msm-4.19
-          kernel-branch: taffy
-          config: cas_defconfig
+          kernel-url: https://gitlab.com/blu96/android_kernel_xiaomi_sm8635_rbsk
+          kernel-dir: sm8635
+          kernel-branch: test
+          config: gki_defconfig, pinapple_GKI.config, peridot_GKI.config
           arch: arm64
           aosp-gcc: true
           aosp-clang: true
           ksu: true
           ksu-version: main
-          android-version: 12
-          aosp-clang-version: r383902
+          android-version: 17
+          aosp-clang-version: r596125
           disable-lto: true
           anykernel3: true
