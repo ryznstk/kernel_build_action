@@ -25,7 +25,6 @@ jobs:
           ksu: false
           ksu-url: https://github.com/Baka-SU/BakaSU.git
           ksu-version: dev
-          android-version: 17
           aosp-clang-version: r596125
           disable-lto: true
           anykernel3: true
