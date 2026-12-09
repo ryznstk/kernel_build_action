@@ -1,4 +1,3 @@
-# A simple action usage
 name: Build Kernel
 on:
   workflow_dispatch:
@@ -12,19 +11,31 @@ jobs:
       contents: read
 
     steps:
+      - name: Clone and locate kernel root
+        id: prep
+        run: |
+          git clone --depth=1 -b test https://gitlab.com/blu96/android_kernel_xiaomi_sm8635_rbsk.git src
+          MERGE_SCRIPT=$(find src -maxdepth 4 -path "*/scripts/kconfig/merge_config.sh" | head -n 1)
+          if [ -z "$MERGE_SCRIPT" ]; then
+            echo "Could not find merge_config.sh. Repo top-level contents:"
+            ls -la src
+            exit 1
+          fi
+          KDIR="${MERGE_SCRIPT%/scripts/kconfig/merge_config.sh}/"
+          echo "Found kernel root: $KDIR"
+          echo "kdir=$KDIR" >> "$GITHUB_OUTPUT"
+
       - name: Build Kernel
         uses: dabao1955/kernel_build_action@main
         with:
-          kernel-url: https://gitlab.com/blu96/android_kernel_xiaomi_sm8635_rbsk
-          kernel-dir: false
-          kernel-branch: test
+          kernel-url: ${{ steps.prep.outputs.kdir }}
           config: gki_defconfig
           merge-configs: '["arch/arm64/configs/vendor/pineapple_GKI.config", "arch/arm64/configs/vendor/peridot_GKI.config"]'
           arch: arm64
           aosp-gcc: true
           aosp-clang: true
           aosp-clang-version: r596125
-          ksu : true
+          ksu: true
           ksu-other: true
           ksu-url: https://github.com/Baka-SU/BakaSU.git
           ksu-version: dev
