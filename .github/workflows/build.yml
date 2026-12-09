@@ -18,7 +18,7 @@ jobs:
           kernel-url: https://gitlab.com/blu96/android_kernel_xiaomi_sm8635_rbsk
           kernel-dir: sm8635
           kernel-branch: test
-          config: gki_defconfig, pinapple_GKI.config, peridot_GKI.config
+          config: gki_defconfig, vendor/pinapple_GKI.config, vendor/peridot_GKI.config
           arch: arm64
           aosp-gcc: true
           aosp-clang: true
