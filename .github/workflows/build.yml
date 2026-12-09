@@ -18,14 +18,16 @@ jobs:
           kernel-url: https://gitlab.com/blu96/android_kernel_xiaomi_sm8635_rbsk
           kernel-dir: sm8635
           kernel-branch: test
-          config: gki_defconfig, vendor/pinapple_GKI.config, vendor/peridot_GKI.config
+          config: gki_defconfig
+          merge-configs: '["arch/arm64/configs/vendor/pineapple_GKI.config", "arch/arm64/configs/vendor/peridot_GKI.config"]'
           arch: arm64
           aosp-gcc: true
           aosp-clang: true
-          ksu: false
-          ksu-other : true
+          aosp-clang-version: r596125
+          ksu : true
+          ksu-other: true
           ksu-url: https://github.com/Baka-SU/BakaSU.git
           ksu-version: dev
-          aosp-clang-version: r596125
+          ksu-lkm: false
           disable-lto: true
           anykernel3: true
