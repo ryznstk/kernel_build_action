@@ -23,6 +23,7 @@ jobs:
           aosp-gcc: true
           aosp-clang: true
           ksu: false
+          ksu-other : true
           ksu-url: https://github.com/Baka-SU/BakaSU.git
           ksu-version: dev
           aosp-clang-version: r596125
