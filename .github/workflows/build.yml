@@ -41,6 +41,6 @@ jobs:
           ksu-url: https://github.com/Baka-SU/BakaSU.git
           ksu-version: dev
           ksu-lkm: false
-          disable-lto: true
+          ccache: true
           anykernel3: true
           anykernel3-url: https://github.com/ryznstk/anykernel3
