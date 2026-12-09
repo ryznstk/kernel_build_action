@@ -16,7 +16,7 @@ jobs:
         uses: dabao1955/kernel_build_action@main
         with:
           kernel-url: https://gitlab.com/blu96/android_kernel_xiaomi_sm8635_rbsk
-          kernel-dir: sm8635
+          kernel-dir: false
           kernel-branch: test
           config: gki_defconfig
           merge-configs: '["arch/arm64/configs/vendor/pineapple_GKI.config", "arch/arm64/configs/vendor/peridot_GKI.config"]'
