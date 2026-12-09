@@ -35,6 +35,7 @@ jobs:
           aosp-gcc: true
           aosp-clang: true
           aosp-clang-version: r596125
+          extra-make-args: '["LLVM=1", "LLVM_IAS=1"]'
           ksu: true
           ksu-other: true
           ksu-url: https://github.com/Baka-SU/BakaSU.git
@@ -42,3 +43,4 @@ jobs:
           ksu-lkm: false
           disable-lto: true
           anykernel3: true
+          anykernel3-url: https://github.com/ryznstk/anykernel3
